@@ -1,0 +1,9 @@
+{
+  "name": "kolong-lunch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-force-exit --test-reporter=tap tests/*.test.mjs",
+    "test:smoke": "node --test --test-force-exit --test-reporter=tap tests/smoke.test.mjs"
+  }
+}
