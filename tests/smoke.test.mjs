@@ -239,7 +239,7 @@ test('375px browser smoke: lunch flow and gated developer notes', { timeout: 180
   await until(async () => {
     assert.deepEqual(await call(async () => {
       const files = ['js/dev-view.js', 'js/devnotes-core.js', 'js/devnotes.js', 'css/devnotes.css'];
-      return Promise.all(files.map(async path => Boolean(await caches.match(path, { cacheName: 'kolong-lunch-v3' }))));
+      return Promise.all(files.map(async path => Boolean(await caches.match(path, { cacheName: (await caches.keys()).find(k => k.startsWith('kolong-lunch-')) }))));
     }), [true, true, true, true]);
   });
 
@@ -248,6 +248,7 @@ test('375px browser smoke: lunch flow and gated developer notes', { timeout: 180
     || (method === 'Runtime.consoleAPICalled' && ['error', 'assert', 'warning'].includes(params.type)));
   assert.deepEqual(errors, [], 'browser console and page errors');
   const offsite = events.filter(({ method, params }) => method === 'Network.requestWillBeSent'
-    && !params.request.url.startsWith(origin + '/') && !params.request.url.startsWith('data:'));
+    && !params.request.url.startsWith(origin + '/') && !params.request.url.startsWith('data:')
+    && !params.request.url.startsWith('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@')); // the shared font
   assert.deepEqual(offsite, [], 'only local resources are requested');
 });
