@@ -1,4 +1,4 @@
-const CACHE = 'kolong-lunch-v6';
+const CACHE = 'kolong-lunch-v7';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/base.css',
   'js/app.js', 'js/bones.js', 'js/browse.js', 'js/controls.js', 'js/core.js',
