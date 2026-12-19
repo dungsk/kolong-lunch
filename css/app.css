@@ -1,6 +1,4 @@
 body {
-  --display: system-ui, 'Malgun Gothic', sans-serif;
-  --body: system-ui, 'Malgun Gothic', sans-serif;
   --ink-soft: #4c647b;
   overflow-wrap: anywhere;
 }
