@@ -1,8 +1,9 @@
-const CACHE = 'kolong-lunch-v7';
+const CACHE = 'kolong-lunch-v8';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/base.css',
   'js/app.js', 'js/bones.js', 'js/browse.js', 'js/controls.js', 'js/core.js',
   'js/personal.js', 'js/restaurants.js', 'js/state.js', 'js/texts.js', 'js/ui.js',
+  'menu.html', 'css/menu.css', 'js/menu.js', 'js/menu-core.js',
   'js/dev-view.js', 'js/devnotes.js', 'js/devnotes-core.js', 'css/devnotes.css',
   'sprites/front.webp', 'sprites/curious.webp', 'icon-180.png', 'icon-192.png', 'icon-512.png'
 ];

@@ -17,7 +17,7 @@ const artifact = name => resolve(root, 'artifacts', name);
 
 test('375px browser smoke: lunch flow and gated developer notes', { timeout: 180000 }, async t => {
   const folders = ['css', 'js', 'sprites'];
-  const assets = ['index.html', 'manifest.webmanifest', 'sw.js', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+  const assets = ['index.html', 'menu.html', 'manifest.webmanifest', 'sw.js', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
   for (const folder of folders) {
     for (const name of await readdir(resolve(root, folder))) {
       if (Object.hasOwn(contentTypes, name.split('.').at(-1))) assets.push(folder + '/' + name);

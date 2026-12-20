@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>뭐 먹지 결정소</title>
+<meta name="description" content="점심, 저녁, 야식 메뉴를 곰 뭉치가 정해 줘요. 메뉴 월드컵, 하나씩 지우기, 커피 내기 사다리도 있어요">
+<link rel="canonical" href="https://dungsk.github.io/kolong-lunch/menu.html">
+<meta property="og:title" content="뭐 먹지 결정소"><meta property="og:description" content="세 번 싫다고 하면 뭉치가 화내요. 오늘 뭐 먹지?"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-lunch/menu.html"><meta property="og:image" content="https://dungsk.github.io/kolong-lunch/menu-og.jpg">
+<meta name="theme-color" content="#e8452c">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/menu.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/menu.js"></script>
+</head>
+<body>
+<header><nav><a href="../kolong/">‹ 평원</a><a href="./">경복궁 근처 식당</a></nav><h1>오늘 뭐 먹지</h1>
+  <div id="tabs" role="group" aria-label="정하는 방법"><button type="button" data-v="pick">골라 줘</button><button type="button" data-v="cup">월드컵</button><button type="button" data-v="wipe">지우기</button><button type="button" data-v="pay">누가 사</button></div></header>
+
+<main id="pick">
+  <div id="bear"><img id="bearFace" alt="곰 뭉치"><p id="bearSay" role="status"></p></div>
+  <div id="ticket"><div id="dish"></div><b id="menu"></b><p id="why"></p></div>
+  <div id="ask"><div id="meals" role="group" aria-label="끼니"></div><p class="lab">지금 어때? 여러 개 눌러도 돼</p><div id="wants" role="group" aria-label="지금 상태"></div></div>
+  <button id="roll" class="go" type="button">뭉치야 골라 줘</button>
+  <div id="after" hidden><button id="yes" class="go" type="button">이거 먹을래</button><button id="nope" type="button">싫어</button></div>
+  <div id="near" hidden><a id="kakao" target="_blank" rel="noopener">카카오맵에서 찾기</a><a id="naver" target="_blank" rel="noopener">네이버 지도에서 찾기</a><button id="again" type="button">다시 고르기</button></div>
+  <p id="log"></p>
+</main>
+
+<main id="cup" hidden>
+  <p id="round"></p><h2 id="cupAsk">둘 중에 하나만 먹는다면?</h2><div id="pairUp"></div>
+  <div id="champ" hidden><div class="dish"></div><h2></h2><p></p><button id="cupSend" class="go" type="button">친구한테 보내기</button><button id="cupAgain" type="button">다시 하기</button></div>
+</main>
+
+<main id="wipe" hidden>
+  <h2 id="wipeAsk"></h2><p id="wipeSay">한 사람씩 돌아가면서 먹기 싫은 걸 하나 지워. 마지막에 남은 게 오늘 메뉴</p><div id="cards"></div><button id="wipeAgain" type="button">메뉴 바꾸기</button>
+</main>
+
+<main id="pay" hidden>
+  <h2>커피는 누가 사?</h2><div id="names"></div><div class="two"><button id="less" type="button">한 명 빼기</button><button id="plus" type="button">한 명 더</button></div>
+  <label id="count">걸리는 사람 <select id="losers"></select></label>
+  <div id="rope" hidden><svg id="ladder" role="img" aria-label="사다리"></svg></div>
+  <p id="paySay" role="status"></p><button id="start" class="go" type="button">사다리 타기</button>
+</main>
+</body>
+</html>
